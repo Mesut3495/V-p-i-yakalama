@@ -1,1 +1,99 @@
 
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP İş Yakalama</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+h1 { color: #38d9a9; }
+.card {
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+textarea, input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+textarea { height: 130px; }
+button {
+  background: #12b886;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 17px;
+  font-weight: bold;
+}
+.result {
+  background: #26364d;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🚕 VIP İŞ YAKALAMA</h1>
+<p>Transfer ilanlarını hızlıca değerlendir.</p>
+
+<div class="card">
+<h3>📩 Transfer İlanı</h3>
+<textarea id="message" placeholder="WhatsApp grubundan aldığın ilanı buraya yapıştır..."></textarea>
+<button onclick="analyze()">İLANI ANALİZ ET</button>
+</div>
+
+<div class="card">
+<h3>🔎 İlan Bilgileri</h3>
+<div id="result">Henüz ilan eklenmedi.</div>
+</div>
+
+<script>
+function analyze() {
+  const msg = document.getElementById("message").value;
+  if (!msg.trim()) {
+    alert("Önce bir ilan yapıştır.");
+    return;
+  }
+
+  const phone = msg.match(/(?:\+?90|0)?\s*5\d{2}[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}/);
+  const price = msg.match(/\d[\d.,]*\s*(?:TL|₺|EURO|EUR|USD|DOLAR)/i);
+
+  const lines = msg.split("\n").filter(x => x.trim());
+  const route = lines.slice(0, 3).join(" - ");
+
+  document.getElementById("result").innerHTML = `
+    <div class="result"><b>📍 Güzergâh / İlan:</b><br>${escapeHTML(route || "Belirtilmemiş")}</div>
+    <div class="result"><b>💰 Ücret:</b><br>${escapeHTML(price ? price[0] : "Belirtilmemiş")}</div>
+    <div class="result"><b>📞 Telefon:</b><br>${escapeHTML(phone ? phone[0] : "Belirtilmemiş")}</div>
+    <div class="result"><b>📋 İlanın tamamı:</b><br>${escapeHTML(msg)}</div>
+  `;
+}
+
+function escapeHTML(s) {
+  return s.replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  }[c]));
+}
+</script>
+
+</body>
+</html>
