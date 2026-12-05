@@ -7,91 +7,162 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VIP İş Yakalama</title>
 <style>
+* { box-sizing: border-box; }
 body {
   margin: 0;
-  padding: 20px;
   font-family: Arial, sans-serif;
   background: #101827;
   color: white;
 }
-h1 { color: #38d9a9; }
-.card {
-  background: #1e293b;
+header {
+  background: #17243a;
+  padding: 24px 18px;
+  text-align: center;
+  border-bottom: 2px solid #d5a52b;
+}
+header h1 {
+  color: #f3c64e;
+  margin: 0;
+  font-size: 25px;
+}
+header p {
+  color: #b8c5d8;
+  margin-bottom: 0;
+}
+.container {
   padding: 18px;
-  border-radius: 12px;
-  margin-top: 15px;
+  max-width: 650px;
+  margin: auto;
 }
-textarea, input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin: 8px 0;
-  border-radius: 8px;
-  border: none;
-  font-size: 16px;
-}
-textarea { height: 130px; }
-button {
-  background: #12b886;
-  color: white;
-  border: none;
+.status {
+  background: #193c32;
+  border: 1px solid #267c59;
   padding: 14px;
-  border-radius: 8px;
-  width: 100%;
-  font-size: 17px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.status strong { color: #65e6a5; }
+h2 {
+  font-size: 19px;
+  color: #f3c64e;
+}
+.job {
+  background: #1c2a40;
+  border: 1px solid #35465f;
+  border-radius: 14px;
+  padding: 17px;
+  margin-bottom: 15px;
+}
+.job h3 {
+  margin-top: 0;
+  color: #f3c64e;
+}
+.route {
+  font-size: 19px;
+  font-weight: bold;
+  margin: 16px 0;
+}
+.info {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-top: 1px solid #35465f;
+}
+.price {
+  color: #65e6a5;
+  font-size: 21px;
   font-weight: bold;
 }
-.result {
-  background: #26364d;
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 10px;
+.phone { color: #8ec5ff; }
+button {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  background: #d5a52b;
+  color: #101827;
+  margin-top: 12px;
+}
+button:active { opacity: .8; }
+.note {
+  color: #aab8ca;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 22px;
 }
 </style>
 </head>
 <body>
 
-<h1>🚕 VIP İŞ YAKALAMA</h1>
-<p>Transfer ilanlarını hızlıca değerlendir.</p>
+<header>
+  <h1>VIP İŞ YAKALAMA</h1>
+  <p>Transfer fırsatlarını kaçırma!</p>
+</header>
 
-<div class="card">
-<h3>📩 Transfer İlanı</h3>
-<textarea id="message" placeholder="WhatsApp grubundan aldığın ilanı buraya yapıştır..."></textarea>
-<button onclick="analyze()">İLANI ANALİZ ET</button>
-</div>
+<div class="container">
 
-<div class="card">
-<h3>🔎 İlan Bilgileri</h3>
-<div id="result">Henüz ilan eklenmedi.</div>
+  <div class="status">
+    <strong>● SİSTEM EKRANI AÇIK</strong>
+    <p>Yeni transfer ilanları burada görüntülenecek.</p>
+  </div>
+
+  <h2>YENİ GELEN İŞLER</h2>
+
+  <div id="jobs">
+    <div class="job">
+      <h3>ÖRNEK TRANSFER İLANI</h3>
+      <div class="route">
+        İstanbul Havalimanı → Taksim
+      </div>
+      <div class="info">
+        <span>Transfer ücreti</span>
+        <span class="price">2.500 TL</span>
+      </div>
+      <div class="info">
+        <span>Telefon</span>
+        <span class="phone">05XX XXX XX XX</span>
+      </div>
+      <div class="info">
+        <span>Durum</span>
+        <span>Örnek ilan</span>
+      </div>
+    </div>
+  </div>
+
+  <button onclick="showJob()">
+    ÖRNEK YENİ İLAN GÖSTER
+  </button>
+
+  <p class="note">
+    VIP İş Yakalama - İlk ekran sürümü
+  </p>
+
 </div>
 
 <script>
-function analyze() {
-  const msg = document.getElementById("message").value;
-  if (!msg.trim()) {
-    alert("Önce bir ilan yapıştır.");
-    return;
-  }
-
-  const phone = msg.match(/(?:\+?90|0)?\s*5\d{2}[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}/);
-  const price = msg.match(/\d[\d.,]*\s*(?:TL|₺|EURO|EUR|USD|DOLAR)/i);
-
-  const lines = msg.split("\n").filter(x => x.trim());
-  const route = lines.slice(0, 3).join(" - ");
-
-  document.getElementById("result").innerHTML = `
-    <div class="result"><b>📍 Güzergâh / İlan:</b><br>${escapeHTML(route || "Belirtilmemiş")}</div>
-    <div class="result"><b>💰 Ücret:</b><br>${escapeHTML(price ? price[0] : "Belirtilmemiş")}</div>
-    <div class="result"><b>📞 Telefon:</b><br>${escapeHTML(phone ? phone[0] : "Belirtilmemiş")}</div>
-    <div class="result"><b>📋 İlanın tamamı:</b><br>${escapeHTML(msg)}</div>
+function showJob() {
+  const jobs = document.getElementById("jobs");
+  const job = document.createElement("div");
+  job.className = "job";
+  job.innerHTML = `
+    <h3>YENİ ÖRNEK İLAN</h3>
+    <div class="route">Sabiha Gökçen → Beşiktaş</div>
+    <div class="info">
+      <span>Transfer ücreti</span>
+      <span class="price">3.000 TL</span>
+    </div>
+    <div class="info">
+      <span>Telefon</span>
+      <span class="phone">05XX XXX XX XX</span>
+    </div>
+    <div class="info">
+      <span>Durum</span>
+      <span>Deneme ilanı</span>
+    </div>
   `;
-}
-
-function escapeHTML(s) {
-  return s.replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  }[c]));
+  jobs.prepend(job);
 }
 </script>
 
