@@ -1,2 +1,2 @@
-# V-p-i-yakalama
+Vıp iş yakalama
 Vıp transfer ş yakalama Android uygulaması 
