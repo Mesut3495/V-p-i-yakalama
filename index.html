@@ -1,170 +1,182 @@
 
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VIP İş Yakalama</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
-}
-header {
-  background: #17243a;
-  padding: 24px 18px;
-  text-align: center;
-  border-bottom: 2px solid #d5a52b;
-}
-header h1 {
-  color: #f3c64e;
-  margin: 0;
-  font-size: 25px;
-}
-header p {
-  color: #b8c5d8;
-  margin-bottom: 0;
-}
-.container {
-  padding: 18px;
-  max-width: 650px;
-  margin: auto;
-}
-.status {
-  background: #193c32;
-  border: 1px solid #267c59;
-  padding: 14px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-}
-.status strong { color: #65e6a5; }
-h2 {
-  font-size: 19px;
-  color: #f3c64e;
-}
-.job {
-  background: #1c2a40;
-  border: 1px solid #35465f;
-  border-radius: 14px;
-  padding: 17px;
-  margin-bottom: 15px;
-}
-.job h3 {
-  margin-top: 0;
-  color: #f3c64e;
-}
-.route {
-  font-size: 19px;
-  font-weight: bold;
-  margin: 16px 0;
-}
-.info {
-  display: flex;
-  justify-content: space-between;
-  padding: 9px 0;
-  border-top: 1px solid #35465f;
-}
-.price {
-  color: #65e6a5;
-  font-size: 21px;
-  font-weight: bold;
-}
-.phone { color: #8ec5ff; }
-button {
-  width: 100%;
-  border: none;
-  border-radius: 10px;
-  padding: 15px;
-  font-size: 16px;
-  font-weight: bold;
-  background: #d5a52b;
-  color: #101827;
-  margin-top: 12px;
-}
-button:active { opacity: .8; }
-.note {
-  color: #aab8ca;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 22px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{background:#17243a;padding:22px;text-align:center;border-bottom:2px solid #d5a52b}
+h1{color:#f3c64e;margin:0}
+header p{color:#b8c5d8}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:#1c2a40;border:1px solid #35465f;border-radius:13px;padding:16px;margin-bottom:16px}
+h2{font-size:18px;color:#f3c64e}
+label{display:block;margin:12px 0}
+input{padding:12px;border-radius:8px;border:1px solid #52647d;background:#101827;color:white;font-size:16px}
+input[type=number]{width:100%}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#d5a52b;color:#101827;font-weight:bold;font-size:16px;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.district{background:#101827;padding:9px;border-radius:7px;font-size:14px}
+.district input{width:auto}
+.job{border-left:4px solid #65e6a5}
+.price{color:#65e6a5;font-size:21px;font-weight:bold}
+.small{font-size:12px;color:#aab8ca}
+.status{color:#65e6a5}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>VIP İŞ YAKALAMA</h1>
-  <p>Transfer fırsatlarını kaçırma!</p>
+<h1>VIP İŞ YAKALAMA</h1>
+<p>Transfer fırsatlarını kaçırma!</p>
 </header>
+<main>
 
-<div class="container">
-
-  <div class="status">
-    <strong>● SİSTEM EKRANI AÇIK</strong>
-    <p>Yeni transfer ilanları burada görüntülenecek.</p>
-  </div>
-
-  <h2>YENİ GELEN İŞLER</h2>
-
-  <div id="jobs">
-    <div class="job">
-      <h3>ÖRNEK TRANSFER İLANI</h3>
-      <div class="route">
-        İstanbul Havalimanı → Taksim
-      </div>
-      <div class="info">
-        <span>Transfer ücreti</span>
-        <span class="price">2.500 TL</span>
-      </div>
-      <div class="info">
-        <span>Telefon</span>
-        <span class="phone">05XX XXX XX XX</span>
-      </div>
-      <div class="info">
-        <span>Durum</span>
-        <span>Örnek ilan</span>
-      </div>
-    </div>
-  </div>
-
-  <button onclick="showJob()">
-    ÖRNEK YENİ İLAN GÖSTER
-  </button>
-
-  <p class="note">
-    VIP İş Yakalama - İlk ekran sürümü
-  </p>
-
+<div class="card">
+<h2>⚙️ ÇALIŞMA AYARLARI</h2>
+<label>Minimum iş ücreti (TL)
+<input id="minPrice" type="number" value="1500">
+</label>
+<label>
+<input id="autoOK" type="checkbox">
+ Otomatik OK tercihi
+</label>
+<p class="small">Otomatik mesaj gönderimi henüz etkin değildir.</p>
 </div>
 
-<script>
-function showJob() {
-  const jobs = document.getElementById("jobs");
-  const job = document.createElement("div");
-  job.className = "job";
-  job.innerHTML = `
-    <h3>YENİ ÖRNEK İLAN</h3>
-    <div class="route">Sabiha Gökçen → Beşiktaş</div>
-    <div class="info">
-      <span>Transfer ücreti</span>
-      <span class="price">3.000 TL</span>
-    </div>
-    <div class="info">
-      <span>Telefon</span>
-      <span class="phone">05XX XXX XX XX</span>
-    </div>
-    <div class="info">
-      <span>Durum</span>
-      <span>Deneme ilanı</span>
-    </div>
-  `;
-  jobs.prepend(job);
-}
-</script>
+<div class="card">
+<h2>📍 ÇALIŞMAK İSTEDİĞİM İLÇELER</h2>
+<label>
+<input id="allDistricts" type="checkbox" onchange="toggleAll()">
+ İstanbul'un her yerinde çalış
+</label>
+<div class="grid" id="districts"></div>
+<label>
+<input id="nearby" type="checkbox" checked>
+ Seçtiğim ilçelerin yakın çevresini de dahil et
+</label>
+<button onclick="saveSettings()">AYARLARI KAYDET</button>
+<p id="saveMessage" class="status"></p>
+</div>
 
+<div class="card">
+<h2>➕ YENİ İLAN EKLE (DENEME)</h2>
+<label>Güzergâh
+<input id="route" placeholder="Örn: Şişli / İHL">
+</label>
+<label>Saat
+<input id="time" placeholder="Örn: 17.00">
+</label>
+<label>Ücret (TL)
+<input id="price" type="number" placeholder="1600">
+</label>
+<label>Telefon (zorunlu değil)
+<input id="phone" placeholder="Telefon numarası varsa">
+</label>
+<button onclick="addJob()">İLANI EKLE</button>
+<p class="small">Bu alan manuel deneme içindir. Henüz WhatsApp bağlantısı yoktur.</p>
+</div>
+
+<h2>📋 GELEN İŞLER</h2>
+<div id="jobs"></div>
+<p class="small" style="text-align:center">VIP İş Yakalama - Geliştirilmiş sürüm</p>
+</main>
+
+<script>
+const districtNames=[
+"Adalar","Arnavutköy","Ataşehir","Avcılar","Bağcılar",
+"Bahçelievler","Bakırköy","Başakşehir","Bayrampaşa",
+"Beşiktaş","Beykoz","Beylikdüzü","Beyoğlu",
+"Büyükçekmece","Çatalca","Çekmeköy","Esenler",
+"Esenyurt","Eyüpsultan","Fatih","Gaziosmanpaşa",
+"Güngören","Kadıköy","Kağıthane","Kartal",
+"Küçükçekmece","Maltepe","Pendik","Sancaktepe",
+"Sarıyer","Silivri","Sultanbeyli","Sultangazi",
+"Şile","Şişli","Tuzla","Ümraniye","Üsküdar",
+"Zeytinburnu"
+];
+
+const districtBox=document.getElementById("districts");
+
+districtNames.forEach(name=>{
+ const label=document.createElement("label");
+ label.className="district";
+ const checkbox=document.createElement("input");
+ checkbox.type="checkbox";
+ checkbox.value=name;
+ checkbox.className="districtCheck";
+ label.append(checkbox,document.createTextNode(" "+name));
+ districtBox.appendChild(label);
+});
+
+function toggleAll(){
+ const checked=document.getElementById("allDistricts").checked;
+ document.querySelectorAll(".districtCheck").forEach(x=>x.checked=checked);
+}
+
+function saveSettings(){
+ const selected=[...document.querySelectorAll(".districtCheck:checked")].map(x=>x.value);
+ const settings={
+  districts:selected,
+  all:document.getElementById("allDistricts").checked,
+  nearby:document.getElementById("nearby").checked,
+  minPrice:Number(document.getElementById("minPrice").value),
+  autoOK:document.getElementById("autoOK").checked
+ };
+ localStorage.setItem("vipSettings",JSON.stringify(settings));
+ document.getElementById("saveMessage").textContent="Ayarların bu cihazda kaydedildi.";
+}
+
+function addJob(){
+ const route=document.getElementById("route").value.trim();
+ const time=document.getElementById("time").value.trim();
+ const price=Number(document.getElementById("price").value);
+ const phone=document.getElementById("phone").value.trim();
+ const minimum=Number(document.getElementById("minPrice").value);
+
+ if(!route||!price){
+  alert("Güzergâh ve ücret girmen gerekiyor.");
+  return;
+ }
+
+ const job=document.createElement("div");
+ job.className="card job";
+ const title=document.createElement("h3");
+ title.textContent=route;
+ const details=document.createElement("p");
+ details.textContent="Saat: "+(time||"Belirtilmedi");
+ const amount=document.createElement("p");
+ amount.className="price";
+ amount.textContent=price.toLocaleString("tr-TR")+" TL";
+ const tel=document.createElement("p");
+ tel.textContent="Telefon: "+(phone||"Belirtilmemiş");
+ const result=document.createElement("p");
+ result.className="status";
+ result.textContent=price>=minimum?"Ücret şartına uygun":"Minimum ücretin altında";
+ job.append(title,details,amount,tel,result);
+ document.getElementById("jobs").prepend(job);
+ document.getElementById("route").value="";
+ document.getElementById("time").value="";
+ document.getElementById("price").value="";
+ document.getElementById("phone").value="";
+}
+
+function loadSettings(){
+ try{
+  const s=JSON.parse(localStorage.getItem("vipSettings"));
+  if(!s)return;
+  document.getElementById("minPrice").value=s.minPrice??1500;
+  document.getElementById("nearby").checked=s.nearby??true;
+  document.getElementById("autoOK").checked=s.autoOK??false;
+  document.getElementById("allDistricts").checked=s.all??false;
+  document.querySelectorAll(".districtCheck").forEach(x=>{
+   x.checked=(s.districts||[]).includes(x.value);
+  });
+ }catch(e){}
+}
+loadSettings();
+</script>
 </body>
 </html>
